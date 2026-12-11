@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-midnight: #060F20;
+  --color-navy-deep: #0B1B32;
+  --color-navy-refined: #142D4C;
+  --color-blue-metallic: #285780;
+  --color-blue-luminous: #4B8FC5;
+  --color-silver-satin: #B8C8D9;
+  --color-ice-white: #EAF2F8;
+}
+
+@layer base {
+  html {
+    background-color: #060F20;
+    color: #EAF2F8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #060F20;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* =========================================================
+   CINEMATIC AMBIENT CANVAS (GPU COMPOSITED)
+   ========================================================= */
+@keyframes driftPrimary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 0.72;
+  }
+}
+
+@keyframes driftSecondary {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) scale(1.06);
+    opacity: 0.58;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.65;
+  }
+  42% {
+    transform: translate3d(220%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes borderGlowDrift {
+  0%, 100% {
+    transform: translate3d(-15%, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(35%, 0, 0);
+    opacity: 0.75;
+  }
+}
+
+.ambient-orb-primary {
+  animation: driftPrimary 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-orb-secondary {
+  animation: driftSecondary 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cta-shimmer {
+  animation: shimmerSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.skale-border-sweep {
+  animation: borderGlowDrift 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   ADVANCED LIQUID GLASS & CHROMA GLASS SURFACES
+   ========================================================= */
+
+/* Primary Conversion CTA: Metallic Blue Liquid Glass */
+.liquid-glass-primary {
+  position: relative;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(40, 87, 128, 0.78) 0%,
+    rgba(20, 45, 76, 0.88) 52%,
+    rgba(11, 27, 50, 0.94) 100%
+  );
+  border: 1px solid rgba(184, 200, 217, 0.34);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 0 rgba(75, 143, 197, 0.22),
+    inset 1px 0 12px rgba(75, 143, 197, 0.14),
+    0 18px 40px -12px rgba(6, 15, 32, 0.85),
+    0 6px 22px -6px rgba(75, 143, 197, 0.28);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease;
+}
+
+.liquid-glass-primary:hover {
+  border-color: rgba(234, 242, 248, 0.5);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 0 rgba(75, 143, 197, 0.3),
+    inset 0 0 24px rgba(75, 143, 197, 0.2),
+    0 22px 46px -12px rgba(6, 15, 32, 0.9),
+    0 8px 28px -4px rgba(75, 143, 197, 0.36);
+}
+
+.liquid-glass-primary:active {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 28px rgba(75, 143, 197, 0.32),
+    0 10px 24px -8px rgba(6, 15, 32, 0.9);
+}
+
+/* Secondary Surface: Smoked Blue Liquid Glass */
+.liquid-glass-smoked {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(20, 45, 76, 0.52) 0%,
+    rgba(11, 27, 50, 0.72) 55%,
+    rgba(6, 15, 32, 0.84) 100%
+  );
+  border: 1px solid rgba(184, 200, 217, 0.2);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 0 rgba(184, 200, 217, 0.08),
+    0 14px 34px -12px rgba(2, 6, 16, 0.8),
+    0 2px 10px -2px rgba(40, 87, 128, 0.14);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.liquid-glass-smoked:hover {
+  border-color: rgba(184, 200, 217, 0.34);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 18px rgba(75, 143, 197, 0.12),
+    0 18px 38px -12px rgba(2, 6, 16, 0.88);
+}
+
+/* Compact Translucent Tiles for Specialty Areas */
+.liquid-glass-tile {
+  border-radius: 16px;
+  background: linear-gradient(
+    155deg,
+    rgba(20, 45, 76, 0.42) 0%,
+    rgba(11, 27, 50, 0.6) 100%
+  );
+  border: 1px solid rgba(184, 200, 217, 0.14);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 8px 20px -10px rgba(2, 6, 16, 0.72);
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-tile:hover {
+  border-color: rgba(75, 143, 197, 0.32);
+}
+
+/* Skale Institutional Signature Card */
+.liquid-glass-skale {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 27, 50, 0.82) 0%,
+    rgba(20, 45, 76, 0.56) 50%,
+    rgba(6, 15, 32, 0.92) 100%
+  );
+  border: 1px solid rgba(184, 200, 217, 0.24);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  backdrop-filter: blur(28px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 0 rgba(75, 143, 197, 0.12),
+    0 18px 40px -14px rgba(2, 6, 16, 0.88),
+    0 0 24px -8px rgba(75, 143, 197, 0.16);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.liquid-glass-skale:hover {
+  border-color: rgba(234, 242, 248, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 20px rgba(75, 143, 197, 0.12),
+    0 20px 44px -12px rgba(2, 6, 16, 0.92),
+    0 0 28px -6px rgba(75, 143, 197, 0.24);
+}
+
+/* Fallback for browsers without backdrop-filter (e.g. older in-app WebViews) */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass-primary {
+    background: linear-gradient(135deg, #285780 0%, #142D4C 55%, #0B1B32 100%);
+  }
+  .liquid-glass-smoked {
+    background: linear-gradient(145deg, #122946 0%, #0B1B32 60%, #060F20 100%);
+  }
+  .liquid-glass-tile {
+    background: linear-gradient(155deg, #102540 0%, #09172B 100%);
+  }
+  .liquid-glass-skale {
+    background: linear-gradient(135deg, #0D203B 0%, #142D4C 50%, #060F20 100%);
+  }
+}
+
+/* Hero portrait side feathering on wider screens for seamless spatial blend */
+@media (min-width: 520px) {
+  .hero-portrait-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 7%,
+      black 93%,
+      transparent 100%
+    );
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb-primary,
+  .ambient-orb-secondary,
+  .cta-shimmer,
+  .skale-border-sweep {
+    animation: none !important;
+  }
+}

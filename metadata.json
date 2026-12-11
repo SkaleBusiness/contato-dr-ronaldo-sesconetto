@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Ronaldo Sesconetto | Urologista",
+  "description": "Atendimento urológico em Rio Verde – GO, com foco na saúde do homem, tratamentos e cirurgias urológicas. Conheça o Dr. Ronaldo Sesconetto e agende sua consulta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
